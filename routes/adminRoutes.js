@@ -1,8 +1,7 @@
 //admin dashboard
 const express = require('express');
 const router = express.Router();
-// Updated import - get requireAdmin from auth routes
-const { requireAdmin } = require('./auth');
+const { requireAdmin } = require('../middleware/auth');
 
 // GET /api/admin-dashboard/stats - Simple system overview
 router.get('/stats', ...requireAdmin(), async (req, res) => {
@@ -252,7 +251,7 @@ router.get('/stats/customers', ...requireAdmin(), async (req, res) => {
   }
 });
 
-// GET /api/admin-dashboard/stats/users - User statistics (matches API_ENDPOINTS.STATS.USERS)
+// GET /api/admin-dashboard/stats/users - User statistics
 router.get('/stats/users', ...requireAdmin(), async (req, res) => {
   try {
     const User = require('../models/User');

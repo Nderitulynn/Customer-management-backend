@@ -60,7 +60,6 @@ const corsOptions = {
       'http://localhost:5173',
       'http://localhost:5174',
       'http://127.0.0.1:5173',
-      'https://customer-management-frontend-mu.vercel.app' // Vercel domain
     ];
     
     if (allowedOrigins.includes(origin)) {
@@ -276,19 +275,7 @@ const startServer = async () => {
   try {
     // STEP 1: Connect to database FIRST
     await connectDB();
-    
-    // STEP 2: Start server AFTER database is connected
-    app.listen(PORT, () => {
-      console.log(`🚀 Server running on port ${PORT}`);
-      console.log(`📊 Environment: ${process.env.NODE_ENV || 'development'}`);
-      console.log(`🔒 JWT Authentication: ${process.env.JWT_SECRET ? 'Configured' : 'NOT CONFIGURED!'}`);
-      console.log(`🌐 CORS Origin: ${process.env.CLIENT_URL || 'http://localhost:5173'}`);
-      console.log(`📈 Fixed API Endpoints Available:`);
-      console.log(`   - /api/admin-dashboard/stats/customers - Customer analytics`);
-      console.log(`   - /api/admin-dashboard/stats/users - User analytics`);
-      console.log(`   - /api/messages/recent - Recent messages`);
-      console.log(`   - /api/health - System health metrics`);
-    });
+  
     
   } catch (error) {
     console.error('❌ Failed to start server:', error.message);
